@@ -476,7 +476,7 @@ html.neon-cursor-on * {
 /* =====================================================
    CRACK TRANSITION EFFECT (whole website)
    ===================================================== */
-button,nav a,.category,.back-button{position:relative}
+button,nav a,.category,.back-button,.geo-tile{position:relative}
 nav{overflow-y:hidden}
 .crack{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:5}
 .crack path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:crk .3s ease-out forwards}
@@ -486,7 +486,7 @@ nav{overflow-y:hidden}
 .crackhost{position:fixed;inset:0;z-index:9000;pointer-events:none}.crackhost .crack{position:fixed}
 @keyframes shk{0%,100%{transform:none}20%{transform:translate(-2px,1px) rotate(-.4deg)}40%{transform:translate(2px,-1px) rotate(.4deg)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
 .hit{animation:shk .28s}
-.category.hit,.cat.hit,.back-button.hit,nav a.hit{filter:brightness(1.4)}
+.category.hit,.cat.hit,.back-button.hit,nav a.hit,.geo-tile.hit{filter:brightness(1.4)}
 @media (prefers-reduced-motion:reduce){.hit{animation:none}}
 
 /* ===== Differential calculator simulator (scoped) ===== */
@@ -607,6 +607,49 @@ nav{overflow-y:hidden}
 #calcSim .m3leg,#calcWork .m3leg{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;color:#9fb4d9;margin-bottom:.6rem}
 #calcSim .m3leg i,#calcWork .m3leg i{display:inline-block;width:.9rem;height:.2rem;margin-right:.35rem;vertical-align:middle;border-radius:2px;background:currentColor;box-shadow:0 0 .4rem currentColor}
 #calcSim .m3note,#calcWork .m3note{font-size:.9rem;color:#9fb4d9;line-height:1.6}
+
+/* ---------- Geometry shape calculator ---------- */
+.geo{max-width:1100px;margin:1.25rem auto 0}
+.geo-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.geo-tabs button{background:rgba(8,13,28,.7);color:#b6c8ea;border:1px solid var(--card-border);border-radius:62rem;padding:.5rem 1.1rem;font-size:.92rem;cursor:pointer;transition:.2s}
+.geo-tabs button:hover,.geo-tabs button.on{color:#fff;border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.1)}
+.geo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.75rem}
+.geo-tile{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.9rem .5rem .7rem;background:var(--card);border:1px solid var(--card-border);border-radius:.9rem;color:var(--text);cursor:pointer;font:inherit;font-size:.9rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.geo-tile svg{width:3.2rem;height:3.2rem;fill:rgba(34,211,238,.12);stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.geo-tile.solid svg{stroke:#a78bfa;fill:rgba(139,92,246,.14)}
+.geo-tile small{color:var(--muted);font-size:.72rem}
+.geo-tile:hover,.geo-tile:focus-visible{transform:translateY(-3px);border-color:rgba(34,211,238,.6);box-shadow:0 0 1.2rem rgba(34,211,238,.22);outline:none}
+.geo-tile.sel{border-color:var(--cyan);box-shadow:0 0 1.4rem rgba(34,211,238,.32);background:rgba(34,211,238,.08)}
+.geo-panel{margin-top:1.25rem;padding:1.25rem;background:var(--card);border:1px solid rgba(96,140,220,.3);border-radius:1rem;-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
+.geo-panel[hidden]{display:none}
+.geo-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.geo-head svg{width:4.2rem;height:4.2rem;fill:rgba(34,211,238,.14);stroke:var(--cyan);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.geo-head h3{margin:0;color:#fff;font-size:1.4rem}
+.geo-head p{margin:.2rem 0 0;color:var(--muted);font-size:.88rem}
+.geo-head>div{flex:1;min-width:10rem}
+.geo-unit{display:flex;flex-direction:column;gap:.25rem;color:var(--muted);font-size:.8rem}
+.geo-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-top:1rem}
+.geo-fields label{display:flex;flex-direction:column;gap:.3rem;color:#c9d8f5;font-size:.88rem}
+.geo-actions{margin-top:.8rem}
+.geo-actions button{background:transparent;color:var(--muted);border:1px solid var(--card-border);border-radius:.5rem;padding:.35rem .8rem;cursor:pointer;font-size:.8rem}
+.geo-actions button:hover{color:#fff;border-color:rgba(34,211,238,.5)}
+.geo-err{margin-top:.9rem;padding:.7rem .9rem;border-radius:.6rem;border:1px solid rgba(248,113,113,.5);background:rgba(248,113,113,.08);color:#fecaca;font-size:.9rem}
+.geo-err[hidden]{display:none}
+.geo-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin-top:1rem}
+.geo-res{padding:1rem;border-radius:.8rem;border:1px solid rgba(96,140,220,.3);background:linear-gradient(160deg,rgba(16,24,58,.85),rgba(5,8,22,.9))}
+.geo-res span{display:block;color:var(--muted);font-size:.82rem}
+.geo-res b{display:block;margin-top:.25rem;color:#fff;font-size:1.5rem;overflow-wrap:anywhere}
+.geo-res b i{font-style:normal;color:var(--cyan);font-size:.95rem;margin-left:.25rem}
+.geo-res em{display:block;margin-top:.3rem;color:#8aa0c4;font-size:.8rem;font-style:normal}
+.geo-work{margin-top:1rem;color:#b6c8ea;font-size:.88rem;line-height:1.7}
+.geo-work div{padding:.35rem 0;border-top:1px solid rgba(96,140,220,.15)}
+.geo-work code{color:var(--cyan);font-family:Consolas,Menlo,monospace}
+
+.geo-go{position:relative;overflow:hidden;background:linear-gradient(90deg,#0891b2,#3b82f6);color:#fff!important;border:0!important;font-weight:600;padding:.55rem 1.5rem!important;font-size:.95rem!important;margin-right:.6rem}
+.geo-go:hover{box-shadow:0 0 1.2rem rgba(34,211,238,.55)}
+.geo-psum{display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;border-radius:.8rem;border:1px solid var(--card-border);background:var(--card)}
+.geo-psum svg{width:3.6rem;height:3.6rem;flex:none;fill:rgba(34,211,238,.14);stroke:var(--cyan);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.geo-psum div{color:#c9d8f5;font-size:.95rem;line-height:1.6}
 </style>
 </head>
 
@@ -844,8 +887,50 @@ nav{overflow-y:hidden}
     <div class="page-heading glow-card">
         <button class="back-button" onclick="showDashboard()">← Back to Home</button>
         <h2>Geometry</h2>
-        <p>Geometry visualizations and interactive tools will be added here.</p>
-        <div class="result"><b>Coming soon:</b> 2D shapes, 3D solids, area, perimeter and volume visualizations.</div>
+        <p>Tap a shape, enter its basic measurements and get the area, perimeter, surface area and volume instantly.</p>
+    </div>
+    <div class="geo">
+        <div class="geo-tabs" id="geoTabs" role="tablist">
+            <button type="button" data-g="0" class="on">All shapes</button>
+            <button type="button" data-g="2">2D shapes</button>
+            <button type="button" data-g="3">3D solids</button>
+        </div>
+        <div class="geo-grid" id="geoGrid"></div>
+    </div>
+</div>
+
+<div id="page-geometry-shape" class="page-view">
+    <div class="page-heading glow-card">
+        <button type="button" class="back-button" id="geoShapeBack">← Back to shapes</button>
+        <h2>Enter measurements</h2>
+        <p>Fill in the values below and press Calculate.</p>
+    </div>
+    <div class="geo">
+        <section class="geo-panel" id="geoPanel" aria-live="polite">
+            <div class="geo-head">
+                <svg id="geoIcon" viewBox="0 0 48 48" aria-hidden="true"></svg>
+                <div><h3 id="geoName"></h3><p id="geoKind"></p></div>
+                <label class="geo-unit">Unit
+                    <select id="geoUnit"><option>cm</option><option>m</option><option>mm</option><option>km</option><option>in</option><option>ft</option><option>yd</option></select>
+                </label>
+            </div>
+            <div class="geo-fields" id="geoFields"></div>
+            <div class="geo-actions"><button type="button" id="geoGo" class="geo-go">Calculate</button><button type="button" id="geoReset">Clear values</button></div>
+            <div class="geo-err" id="geoErr" hidden></div>
+        </section>
+    </div>
+</div>
+
+<div id="page-geometry-result" class="page-view">
+    <div class="page-heading glow-card">
+        <button type="button" class="back-button" id="geoBack">← Back to measurements</button>
+        <h2 id="geoPT">Results</h2>
+        <p>Your answers and the full working are shown below.</p>
+    </div>
+    <div class="geo">
+        <div class="geo-psum"><svg id="geoPIcon" viewBox="0 0 48 48" aria-hidden="true"></svg><div id="geoPIn"></div></div>
+        <div class="geo-out" id="geoOut"></div>
+        <div class="geo-work" id="geoWork"></div>
     </div>
 </div>
 
@@ -1719,13 +1804,13 @@ function ptOf(el,e){
 const LAST={x:innerWidth/2,y:innerHeight/3,el:null,t:0};
 addEventListener('pointerdown',function(e){
   LAST.x=e.clientX;LAST.y=e.clientY;LAST.t=performance.now();
-  LAST.el=e.target.closest?e.target.closest('.category,nav a,.back-button'):null;
+  LAST.el=e.target.closest?e.target.closest('.category,nav a,.back-button,.geo-tile'):null;
 },true);
 function triggerPoint(){
   let el=LAST.el,x=LAST.x,y=LAST.y;
   if(performance.now()-LAST.t>1500){                 // opened with the keyboard
     const ae=document.activeElement;
-    el=ae&&ae.closest?ae.closest('.category,nav a,.back-button'):null;
+    el=ae&&ae.closest?ae.closest('.category,nav a,.back-button,.geo-tile'):null;
     if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
     else{x=innerWidth/2;y=innerHeight/3}
   }
@@ -1757,7 +1842,7 @@ window.showDashboard=function(){transit(function(){_showDashboard()})};
 // crack + shake only when a calculator key is touched
 document.addEventListener('pointerdown',function(e){
   if(REDUCE)return;
-  const b=e.target.closest?e.target.closest('.k'):null;
+  const b=e.target.closest?e.target.closest('.k,.geo-go'):null;
   if(!b)return;
   const r=b.getBoundingClientRect();
   crack(b,e.clientX-r.left,e.clientY-r.top,.55,'#ffffff',{hold:650,rays:6});
@@ -2382,5 +2467,122 @@ window.addEventListener("load", function () {
 });
 </script>
 
+
+<script>
+/* ---------- Geometry shape calculator ---------- */
+(function(){
+const P=Math.PI,sq=Math.sqrt,$=id=>document.getElementById(id);
+const R=(l,v,f,p,m)=>({l,v,f,p,m});
+const heron=(a,b,c)=>{if(a+b<=c||a+c<=b||b+c<=a)throw'These three sides cannot form a triangle: each side must be shorter than the sum of the other two.';const s=(a+b+c)/2;return sq(s*(s-a)*(s-b)*(s-c))};
+const ic={
+square:'<rect x="10" y="10" width="28" height="28"/>',
+rectangle:'<rect x="5" y="14" width="38" height="20"/>',
+triangle:'<path d="M24 8L42 40H6Z"/>',
+circle:'<circle cx="24" cy="24" r="16"/>',
+semicircle:'<path d="M7 31a17 17 0 0 1 34 0Z"/>',
+ellipse:'<ellipse cx="24" cy="24" rx="19" ry="11"/>',
+parallelogram:'<path d="M14 14H44L34 36H4Z"/>',
+trapezoid:'<path d="M14 14H34L44 36H4Z"/>',
+rhombus:'<path d="M24 6L42 24L24 42L6 24Z"/>',
+polygon:'<path d="M24 6L40 15V33L24 42L8 33V15Z"/>',
+sector:'<path d="M10 40V10A30 30 0 0 1 40 40Z"/>',
+ring:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/>',
+cube:'<path d="M10 17L24 10L38 17V33L24 40L10 33ZM10 17L24 24L38 17M24 24V40"/>',
+cuboid:'<path d="M5 20L17 14H43L31 20ZM5 20V37H31V20M31 37L43 31V14"/>',
+sphere:'<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="17" ry="5"/>',
+hemisphere:'<path d="M7 27a17 17 0 0 1 34 0Z"/><ellipse cx="24" cy="27" rx="17" ry="5"/>',
+cylinder:'<ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12V36a14 5 0 0 0 28 0V12"/>',
+cone:'<path d="M24 6L38 36a14 5 0 0 1-28 0Z"/>',
+pyramid:'<path d="M24 6L6 33L24 42L42 33ZM24 6V42"/>',
+prism:'<path d="M5 37L15 15L25 37ZM15 15L38 11L46 33L25 37"/>',
+frustum:'<ellipse cx="24" cy="10" rx="9" ry="3"/><path d="M15 10L7 36a17 5 0 0 0 34 0L33 10"/>',
+torus:'<ellipse cx="24" cy="24" rx="19" ry="12"/><ellipse cx="24" cy="24" rx="7" ry="4"/>'
+};
+const pos=(c,m)=>{if(!c)throw m};
+const S=[
+/* ---- 2D ---- */
+{k:'square',n:'Square',d:2,f:['a:Side'],c:v=>[R('Area',v.a**2,'A = a²',2,1),R('Perimeter',4*v.a,'P = 4a',1,1)]},
+{k:'rectangle',n:'Rectangle',d:2,f:['l:Length','w:Width'],c:v=>[R('Area',v.l*v.w,'A = l × w',2,1),R('Perimeter',2*(v.l+v.w),'P = 2(l + w)',1,1),R('Diagonal',sq(v.l**2+v.w**2),'d = √(l² + w²)',1)]},
+{k:'triangle',n:'Triangle',d:2,f:['a:Side a','b:Side b','c:Side c'],c:v=>{const A=heron(v.a,v.b,v.c),s=(v.a+v.b+v.c)/2;return[R('Semi-perimeter',s,'s = (a + b + c) / 2',1),R('Area',A,"A = √(s(s−a)(s−b)(s−c))  (Heron's formula)",2,1),R('Perimeter',v.a+v.b+v.c,'P = a + b + c',1,1)]}},
+{k:'circle',n:'Circle',d:2,f:['r:Radius'],c:v=>[R('Area',P*v.r**2,'A = πr²',2,1),R('Circumference',2*P*v.r,'C = 2πr',1,1),R('Diameter',2*v.r,'d = 2r',1)]},
+{k:'semicircle',n:'Semicircle',d:2,f:['r:Radius'],c:v=>[R('Area',P*v.r**2/2,'A = πr² / 2',2,1),R('Perimeter',P*v.r+2*v.r,'P = πr + 2r',1,1)]},
+{k:'ellipse',n:'Ellipse',d:2,f:['a:Semi-major axis a','b:Semi-minor axis b'],c:v=>[R('Area',P*v.a*v.b,'A = πab',2,1),R('Perimeter (approx.)',P*(3*(v.a+v.b)-sq((3*v.a+v.b)*(v.a+3*v.b))),"P ≈ π[3(a+b) − √((3a+b)(a+3b))]  (Ramanujan)",1,1)]},
+{k:'parallelogram',n:'Parallelogram',d:2,f:['b:Base','s:Slanted side','h:Height'],c:v=>{pos(v.h<=v.s,'The height cannot be longer than the slanted side.');return[R('Area',v.b*v.h,'A = b × h',2,1),R('Perimeter',2*(v.b+v.s),'P = 2(b + s)',1,1)]}},
+{k:'trapezoid',n:'Trapezoid',d:2,f:['a:Parallel side a','b:Parallel side b','h:Height','c:Leg c','e:Leg d'],c:v=>[R('Area',(v.a+v.b)/2*v.h,'A = ½(a + b) × h',2,1),R('Perimeter',v.a+v.b+v.c+v.e,'P = a + b + c + d',1,1)]},
+{k:'rhombus',n:'Rhombus',d:2,f:['p:Diagonal 1','q:Diagonal 2'],c:v=>{const s=sq(v.p**2+v.q**2)/2;return[R('Side',s,'s = ½√(p² + q²)',1),R('Area',v.p*v.q/2,'A = (p × q) / 2',2,1),R('Perimeter',4*s,'P = 4s',1,1)]}},
+{k:'polygon',n:'Regular polygon',d:2,f:['n:Number of sides','a:Side length'],c:v=>{pos(Number.isInteger(v.n)&&v.n>=3,'The number of sides must be a whole number, 3 or more.');return[R('Apothem',v.a/(2*Math.tan(P/v.n)),'r = a / (2 tan(π/n))',1),R('Area',v.n*v.a**2/(4*Math.tan(P/v.n)),'A = n·a² / (4 tan(π/n))',2,1),R('Perimeter',v.n*v.a,'P = n × a',1,1)]}},
+{k:'sector',n:'Sector',d:2,f:['r:Radius','t:Angle (degrees)'],c:v=>{pos(v.t<=360,'The angle cannot be more than 360°.');const L=v.t/360*2*P*v.r;return[R('Arc length',L,'L = (θ/360) × 2πr',1),R('Area',v.t/360*P*v.r**2,'A = (θ/360) × πr²',2,1),R('Perimeter',2*v.r+L,'P = 2r + L',1,1)]}},
+{k:'ring',n:'Ring (annulus)',d:2,f:['o:Outer radius R','i:Inner radius r'],c:v=>{pos(v.o>v.i,'The outer radius must be larger than the inner radius.');return[R('Area',P*(v.o**2-v.i**2),'A = π(R² − r²)',2,1),R('Perimeter',2*P*(v.o+v.i),'P = 2π(R + r)',1,1)]}},
+/* ---- 3D ---- */
+{k:'cube',n:'Cube',d:3,f:['a:Edge'],c:v=>[R('Surface area',6*v.a**2,'SA = 6a²',2,1),R('Volume',v.a**3,'V = a³',3,1),R('Face diagonal',v.a*sq(2),'d = a√2',1),R('Space diagonal',v.a*sq(3),'D = a√3',1)]},
+{k:'cuboid',n:'Cuboid',d:3,f:['l:Length','w:Width','h:Height'],c:v=>[R('Surface area',2*(v.l*v.w+v.l*v.h+v.w*v.h),'SA = 2(lw + lh + wh)',2,1),R('Volume',v.l*v.w*v.h,'V = l × w × h',3,1),R('Space diagonal',sq(v.l**2+v.w**2+v.h**2),'D = √(l² + w² + h²)',1)]},
+{k:'sphere',n:'Sphere',d:3,f:['r:Radius'],c:v=>[R('Surface area',4*P*v.r**2,'SA = 4πr²',2,1),R('Volume',4/3*P*v.r**3,'V = ⁴⁄₃πr³',3,1)]},
+{k:'hemisphere',n:'Hemisphere',d:3,f:['r:Radius'],c:v=>[R('Curved surface',2*P*v.r**2,'CSA = 2πr²',2),R('Base area',P*v.r**2,'πr²',2),R('Total surface area',3*P*v.r**2,'SA = 3πr²',2,1),R('Volume',2/3*P*v.r**3,'V = ⅔πr³',3,1)]},
+{k:'cylinder',n:'Cylinder',d:3,f:['r:Radius','h:Height'],c:v=>[R('Lateral area',2*P*v.r*v.h,'LA = 2πrh',2),R('Base area',P*v.r**2,'πr²',2),R('Total surface area',2*P*v.r*(v.r+v.h),'SA = 2πr(r + h)',2,1),R('Volume',P*v.r**2*v.h,'V = πr²h',3,1)]},
+{k:'cone',n:'Cone',d:3,f:['r:Base radius','h:Height'],c:v=>{const l=sq(v.r**2+v.h**2);return[R('Slant height',l,'l = √(r² + h²)',1),R('Lateral area',P*v.r*l,'LA = πrl',2),R('Total surface area',P*v.r*(v.r+l),'SA = πr(r + l)',2,1),R('Volume',P*v.r**2*v.h/3,'V = ⅓πr²h',3,1)]}},
+{k:'pyramid',n:'Square pyramid',d:3,f:['a:Base side','h:Height'],c:v=>{const l=sq(v.h**2+(v.a/2)**2);return[R('Slant height',l,'l = √(h² + (a/2)²)',1),R('Base area',v.a**2,'a²',2),R('Total surface area',v.a**2+2*v.a*l,'SA = a² + 2al',2,1),R('Volume',v.a**2*v.h/3,'V = ⅓a²h',3,1)]}},
+{k:'prism',n:'Triangular prism',d:3,f:['a:Triangle side a','b:Triangle side b','c:Triangle side c','L:Prism length'],c:v=>{const B=heron(v.a,v.b,v.c),p=v.a+v.b+v.c;return[R('Base area',B,"B = Heron's formula",2),R('Base perimeter',p,'p = a + b + c',1),R('Total surface area',2*B+p*v.L,'SA = 2B + p × L',2,1),R('Volume',B*v.L,'V = B × L',3,1)]}},
+{k:'frustum',n:'Frustum of a cone',d:3,f:['o:Bottom radius R','i:Top radius r','h:Height'],c:v=>{const l=sq(v.h**2+(v.o-v.i)**2);return[R('Slant height',l,'l = √(h² + (R − r)²)',1),R('Total surface area',P*(v.o**2+v.i**2+(v.o+v.i)*l),'SA = π(R² + r² + (R + r)l)',2,1),R('Volume',P*v.h/3*(v.o**2+v.o*v.i+v.i**2),'V = πh/3 × (R² + Rr + r²)',3,1)]}},
+{k:'torus',n:'Torus',d:3,f:['o:Ring radius R','i:Tube radius r'],c:v=>{pos(v.o>=v.i,'The ring radius R must be at least the tube radius r.');return[R('Surface area',4*P*P*v.o*v.i,'SA = 4π²Rr',2,1),R('Volume',2*P*P*v.o*v.i**2,'V = 2π²Rr²',3,1)]}}
+];
+const unitless={n:1,t:1};
+let cur=null,filt=0;
+function drawGrid(){
+  $('geoGrid').innerHTML=S.filter(s=>!filt||s.d===filt).map(s=>'<button type="button" class="geo-tile'+(s.d===3?' solid':'')+(cur===s?' sel':'')+'" data-k="'+s.k+'"><svg viewBox="0 0 48 48" aria-hidden="true">'+ic[s.k]+'</svg>'+s.n+'<small>'+(s.d===3?'3D solid':'2D shape')+'</small></button>').join('');
+}
+function pick(k){
+  cur=S.find(s=>s.k===k);drawGrid();
+$('geoIcon').innerHTML=ic[k];$('geoIcon').style.stroke=cur.d===3?'#a78bfa':'';
+  $('geoName').textContent=cur.n;
+  $('geoKind').textContent=cur.d===3?'Gives surface area and volume':'Gives area and perimeter';
+  $('geoFields').innerHTML=cur.f.map(f=>{const[i,l]=f.split(':');return'<label>'+l+'<input type="number" inputmode="decimal" min="0" step="any" data-f="'+i+'" placeholder="'+(unitless[i]?(i==='t'?'e.g. 90':'e.g. 6'):'Enter in '+$('geoUnit').value)+'"></label>'}).join('');
+  $('geoErr').hidden=true;
+  const first=$('geoFields').querySelector('input');if(first&&!matchMedia('(hover:none)').matches)first.focus();
+}
+const fmt=x=>x.toLocaleString(undefined,{maximumFractionDigits:4});
+function fail(m){const e=$('geoErr');e.textContent=m;e.hidden=false;return null}
+function solve(){
+  if(!cur)return null;
+  $('geoErr').hidden=true;
+  const u=$('geoUnit').value,v={};
+  for(const i of $('geoFields').querySelectorAll('input')){
+    if(i.value==='')return fail('Enter every measurement, then press Calculate.');
+    v[i.dataset.f]=parseFloat(i.value);
+  }
+  if(Object.values(v).some(x=>!(x>0)))return fail('Use numbers greater than zero for every measurement.');
+  try{return{rows:cur.c(v),u,v}}catch(e){return fail(String(e))}
+}
+function render(r){
+  const un=p=>r.u+(p===2?'²':p===3?'³':'');
+  $('geoPT').textContent=cur.n+' results';
+  $('geoPIcon').innerHTML=ic[cur.k];$('geoPIcon').style.stroke=cur.d===3?'#a78bfa':'';
+  $('geoPIn').innerHTML='<b style="color:#fff">'+cur.n+'</b><br>'+cur.f.map(f=>{const[i,l]=f.split(':');return l+' = '+fmt(r.v[i])+(unitless[i]?(i==='t'?'°':''):' '+r.u)}).join(' · ');
+  $('geoOut').innerHTML=r.rows.filter(x=>x.m).map(x=>'<div class="geo-res"><span>'+x.l+'</span><b>'+fmt(x.v)+'<i>'+un(x.p)+'</i></b><em>'+x.f.split('  ')[0]+'</em></div>').join('');
+  $('geoWork').innerHTML='<b style="color:#fff">Working</b>'+r.rows.map(x=>'<div>'+x.l+': <code>'+x.f+'</code> = <b style="color:#fff">'+fmt(x.v)+' '+un(x.p)+'</b></div>').join('');
+}
+function showView(id){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  $(id).classList.add('active');
+}
+let busy=false;
+function go(e){
+  if(busy)return;
+  const r=solve();if(!r)return;
+  busy=true;
+  // only the key crack (added globally on touch) - then the results page opens, no page transition
+  setTimeout(()=>{render(r);showView('page-geometry-result');window.scrollTo(0,0);busy=false},REDUCE?0:380);
+}
+$('geoGrid').addEventListener('click',e=>{const t=e.target.closest('.geo-tile');if(t)transit(()=>{pick(t.dataset.k);showView('page-geometry-shape')})});
+$('geoTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=+b.dataset.g;[...$('geoTabs').children].forEach(x=>x.classList.toggle('on',x===b));drawGrid()});
+$('geoFields').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(e)}});
+$('geoGo').addEventListener('click',go);
+$('geoBack').addEventListener('click',()=>{showView('page-geometry-shape');window.scrollTo(0,0)});
+$('geoShapeBack').addEventListener('click',()=>transit(()=>showView('page-geometry')));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('page-geometry-result').classList.contains('active'))$('geoBack').click();else if($('page-geometry-shape').classList.contains('active'))$('geoShapeBack').click()});
+$('geoUnit').addEventListener('change',()=>{$('geoFields').querySelectorAll('input').forEach(i=>{if(!unitless[i.dataset.f])i.placeholder='Enter in '+$('geoUnit').value})});
+$('geoReset').addEventListener('click',()=>{$('geoFields').querySelectorAll('input').forEach(i=>i.value='');$('geoErr').hidden=true;const f=$('geoFields').querySelector('input');if(f)f.focus()});
+drawGrid();
+})();
+</script>
 </body>
 </html>
