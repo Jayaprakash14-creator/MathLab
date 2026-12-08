@@ -476,7 +476,7 @@ html.neon-cursor-on * {
 /* =====================================================
    CRACK TRANSITION EFFECT (whole website)
    ===================================================== */
-button,nav a,.category,.back-button,.geo-tile{position:relative}
+button,nav a,.category,.back-button{position:relative}
 nav{overflow-y:hidden}
 .crack{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:5}
 .crack path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:crk .3s ease-out forwards}
@@ -486,7 +486,7 @@ nav{overflow-y:hidden}
 .crackhost{position:fixed;inset:0;z-index:9000;pointer-events:none}.crackhost .crack{position:fixed}
 @keyframes shk{0%,100%{transform:none}20%{transform:translate(-2px,1px) rotate(-.4deg)}40%{transform:translate(2px,-1px) rotate(.4deg)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
 .hit{animation:shk .28s}
-.category.hit,.cat.hit,.back-button.hit,nav a.hit,.geo-tile.hit{filter:brightness(1.4)}
+.category.hit,.cat.hit,.back-button.hit,nav a.hit{filter:brightness(1.4)}
 @media (prefers-reduced-motion:reduce){.hit{animation:none}}
 
 /* ===== Differential calculator simulator (scoped) ===== */
@@ -608,48 +608,61 @@ nav{overflow-y:hidden}
 #calcSim .m3leg i,#calcWork .m3leg i{display:inline-block;width:.9rem;height:.2rem;margin-right:.35rem;vertical-align:middle;border-radius:2px;background:currentColor;box-shadow:0 0 .4rem currentColor}
 #calcSim .m3note,#calcWork .m3note{font-size:.9rem;color:#9fb4d9;line-height:1.6}
 
-/* ---------- Geometry shape calculator ---------- */
-.geo{max-width:1100px;margin:1.25rem auto 0}
-.geo-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
-.geo-tabs button{background:rgba(8,13,28,.7);color:#b6c8ea;border:1px solid var(--card-border);border-radius:62rem;padding:.5rem 1.1rem;font-size:.92rem;cursor:pointer;transition:.2s}
-.geo-tabs button:hover,.geo-tabs button.on{color:#fff;border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.1)}
-.geo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.75rem}
-.geo-tile{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.9rem .5rem .7rem;background:var(--card);border:1px solid var(--card-border);border-radius:.9rem;color:var(--text);cursor:pointer;font:inherit;font-size:.9rem;transition:transform .2s,border-color .2s,box-shadow .2s}
-.geo-tile svg{width:3.2rem;height:3.2rem;fill:rgba(34,211,238,.12);stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.geo-tile.solid svg{stroke:#a78bfa;fill:rgba(139,92,246,.14)}
-.geo-tile small{color:var(--muted);font-size:.72rem}
-.geo-tile:hover,.geo-tile:focus-visible{transform:translateY(-3px);border-color:rgba(34,211,238,.6);box-shadow:0 0 1.2rem rgba(34,211,238,.22);outline:none}
-.geo-tile.sel{border-color:var(--cyan);box-shadow:0 0 1.4rem rgba(34,211,238,.32);background:rgba(34,211,238,.08)}
-.geo-panel{margin-top:1.25rem;padding:1.25rem;background:var(--card);border:1px solid rgba(96,140,220,.3);border-radius:1rem;-webkit-backdrop-filter:blur(.5rem);backdrop-filter:blur(.5rem)}
-.geo-panel[hidden]{display:none}
-.geo-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.geo-head svg{width:4.2rem;height:4.2rem;fill:rgba(34,211,238,.14);stroke:var(--cyan);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.geo-head h3{margin:0;color:#fff;font-size:1.4rem}
-.geo-head p{margin:.2rem 0 0;color:var(--muted);font-size:.88rem}
-.geo-head>div{flex:1;min-width:10rem}
-.geo-unit{display:flex;flex-direction:column;gap:.25rem;color:var(--muted);font-size:.8rem}
-.geo-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-top:1rem}
-.geo-fields label{display:flex;flex-direction:column;gap:.3rem;color:#c9d8f5;font-size:.88rem}
-.geo-actions{margin-top:.8rem}
-.geo-actions button{background:transparent;color:var(--muted);border:1px solid var(--card-border);border-radius:.5rem;padding:.35rem .8rem;cursor:pointer;font-size:.8rem}
-.geo-actions button:hover{color:#fff;border-color:rgba(34,211,238,.5)}
-.geo-err{margin-top:.9rem;padding:.7rem .9rem;border-radius:.6rem;border:1px solid rgba(248,113,113,.5);background:rgba(248,113,113,.08);color:#fecaca;font-size:.9rem}
-.geo-err[hidden]{display:none}
-.geo-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin-top:1rem}
-.geo-res{padding:1rem;border-radius:.8rem;border:1px solid rgba(96,140,220,.3);background:linear-gradient(160deg,rgba(16,24,58,.85),rgba(5,8,22,.9))}
-.geo-res span{display:block;color:var(--muted);font-size:.82rem}
-.geo-res b{display:block;margin-top:.25rem;color:#fff;font-size:1.5rem;overflow-wrap:anywhere}
-.geo-res b i{font-style:normal;color:var(--cyan);font-size:.95rem;margin-left:.25rem}
-.geo-res em{display:block;margin-top:.3rem;color:#8aa0c4;font-size:.8rem;font-style:normal}
-.geo-work{margin-top:1rem;color:#b6c8ea;font-size:.88rem;line-height:1.7}
-.geo-work div{padding:.35rem 0;border-top:1px solid rgba(96,140,220,.15)}
-.geo-work code{color:var(--cyan);font-family:Consolas,Menlo,monospace}
+/* =====================================================
+   GEOMETRY WORKSPACE
+   ===================================================== */
+#geo h3 { margin: 1.1rem 0 0.6rem; }
+.geo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.75rem; }
+.geo-card {
+    margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 0.5rem; background: rgba(8, 13, 28, 0.8); color: #dbeafe;
+    border: 1px solid rgba(96, 140, 220, 0.28); border-radius: 0.75rem; font-size: 0.92rem;
+}
+.geo-card:hover, .geo-card:focus-visible { border-color: var(--cyan); background: rgba(20, 40, 90, 0.55); color: #67e8f9; }
+.geo-ico { display: inline-block; width: 3.6rem; height: 3.6rem; color: #38bdf8; flex: none; }
+.geo-panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.geo-panel-head h2 { margin: 0; }
+.geo-check { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.8rem; cursor: pointer; }
+.geo-stage {
+    position: relative; margin-top: 0.8rem; border-radius: 0.625rem; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, rgba(20, 40, 90, 0.35), rgba(2, 6, 18, 0.85));
+    border: 1px solid rgba(59, 130, 246, 0.22);
+}
+#geoSvgWrap.is3d { touch-action: none; cursor: grab; user-select: none; }
+#geoSvgWrap svg { display: block; width: 100%; height: auto; max-height: 30rem; }
+#geo3d { width: 100%; height: 28rem; }
+.geo-hint { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
+.geo-tip {
+    position: absolute; pointer-events: none; z-index: 5; display: none;
+    background: rgba(6, 12, 30, 0.96); color: #e0f2fe; border: 1px solid var(--cyan);
+    border-radius: 0.4rem; padding: 0.35rem 0.6rem; font-size: 0.9rem; white-space: nowrap;
+    box-shadow: 0 0 0.9rem rgba(34, 211, 238, 0.4); transform: translate(0.8rem, -2.2rem);
+}
+.geo-edge .vis { fill: none; stroke: #38bdf8; stroke-width: 3; stroke-linecap: round; transition: stroke 0.12s, stroke-width 0.12s; }
+.geo-edge.aux .vis { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 6 5; }
+.geo-edge .hit { fill: none; stroke: transparent; stroke-width: 22; cursor: crosshair; pointer-events: stroke; }
+.geo-edge:hover .vis { stroke: #fde047; stroke-width: 6; stroke-dasharray: none; filter: drop-shadow(0 0 5px #fde047); }
+.geo-fill { fill: rgba(59, 130, 246, 0.18); stroke: none; }
+.geo-dot { fill: #e0f2fe; }
+.geo-lbl { fill: #e0f2fe; font-size: 14px; text-anchor: middle; paint-order: stroke; stroke: #02030a; stroke-width: 4px; pointer-events: none; }
+.geo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
+.geo-stat { background: rgba(2, 6, 18, 0.7); border-left: 0.1875rem solid var(--cyan); border-radius: 0.375rem; padding: 0.4rem 0.7rem; line-height: 1.5; }
+.geo-stat small { display: block; color: var(--muted); }
+.geo-stat b { color: #fff; font-size: 1.05rem; }
+.geo-err { color: #fca5a5; min-height: 1.4rem; margin-top: 0.5rem; }
 
-.geo-go{position:relative;overflow:hidden;background:linear-gradient(90deg,#0891b2,#3b82f6);color:#fff!important;border:0!important;font-weight:600;padding:.55rem 1.5rem!important;font-size:.95rem!important;margin-right:.6rem}
-.geo-go:hover{box-shadow:0 0 1.2rem rgba(34,211,238,.55)}
-.geo-psum{display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;border-radius:.8rem;border:1px solid var(--card-border);background:var(--card)}
-.geo-psum svg{width:3.6rem;height:3.6rem;flex:none;fill:rgba(34,211,238,.14);stroke:var(--cyan);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.geo-psum div{color:#c9d8f5;font-size:.95rem;line-height:1.6}
+/* measurement dialog */
+.geo-modal { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(2, 3, 10, 0.78); align-items: center; justify-content: center; padding: 1rem; }
+.geo-modal.open { display: flex; }
+.geo-dialog { width: 100%; max-width: 30rem; max-height: 90vh; overflow: auto; padding: 1.25rem; background: #060b1a; }
+.geo-dlg-head { display: flex; gap: 0.9rem; align-items: center; }
+.geo-dlg-head h2 { margin: 0; color: #fff; }
+.geo-dlg-head p { margin: 0.15rem 0 0; color: var(--muted); }
+.geo-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.geo-form label { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; color: #b9c9e6; }
+.geo-form input, .geo-form select { max-width: none; }
+.geo-dlg-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.geo-dlg-actions button { margin: 0; }
 </style>
 </head>
 
@@ -887,52 +900,67 @@ nav{overflow-y:hidden}
     <div class="page-heading glow-card">
         <button class="back-button" onclick="showDashboard()">← Back to Home</button>
         <h2>Geometry</h2>
-        <p>Tap a shape, enter its basic measurements and get the area, perimeter, surface area and volume instantly.</p>
+        <p>Touch a shape, enter its measurements, and see the result with a 2D or 3D model.</p>
     </div>
-    <div class="geo">
-        <div class="geo-tabs" id="geoTabs" role="tablist">
-            <button type="button" data-g="0" class="on">All shapes</button>
-            <button type="button" data-g="2">2D shapes</button>
-            <button type="button" data-g="3">3D solids</button>
-        </div>
-        <div class="geo-grid" id="geoGrid"></div>
-    </div>
-</div>
 
-<div id="page-geometry-shape" class="page-view">
-    <div class="page-heading glow-card">
-        <button type="button" class="back-button" id="geoShapeBack">← Back to shapes</button>
-        <h2>Enter measurements</h2>
-        <p>Fill in the values below and press Calculate.</p>
-    </div>
-    <div class="geo">
-        <section class="geo-panel" id="geoPanel" aria-live="polite">
-            <div class="geo-head">
-                <svg id="geoIcon" viewBox="0 0 48 48" aria-hidden="true"></svg>
-                <div><h3 id="geoName"></h3><p id="geoKind"></p></div>
-                <label class="geo-unit">Unit
-                    <select id="geoUnit"><option>cm</option><option>m</option><option>mm</option><option>km</option><option>in</option><option>ft</option><option>yd</option></select>
-                </label>
-            </div>
-            <div class="geo-fields" id="geoFields"></div>
-            <div class="geo-actions"><button type="button" id="geoGo" class="geo-go">Calculate</button><button type="button" id="geoReset">Clear values</button></div>
-            <div class="geo-err" id="geoErr" hidden></div>
-        </section>
-    </div>
+    <section class="simulator glow-card" id="geo">
+        <h2>Choose a Shape</h2>
+        <h3>2D Shapes</h3>
+        <div class="geo-gallery" id="geoGallery2d"></div>
+        <h3>3D Solids</h3>
+        <div class="geo-gallery" id="geoGallery3d"></div>
+    </section>
+
 </div>
 
 <div id="page-geometry-result" class="page-view">
     <div class="page-heading glow-card">
-        <button type="button" class="back-button" id="geoBack">← Back to measurements</button>
-        <h2 id="geoPT">Results</h2>
-        <p>Your answers and the full working are shown below.</p>
+        <button class="back-button" onclick="geoBackToGeometry()">← Back to Geometry</button>
+        <h2 id="geoResultHeading">Geometry Result</h2>
+        <p>Measurements and the model of your selected shape.</p>
     </div>
-    <div class="geo">
-        <div class="geo-psum"><svg id="geoPIcon" viewBox="0 0 48 48" aria-hidden="true"></svg><div id="geoPIn"></div></div>
-        <div class="geo-out" id="geoOut"></div>
-        <div class="geo-work" id="geoWork"></div>
-    </div>
+
+    <section class="simulator glow-card" id="geoPanel">
+        <div class="geo-panel-head">
+            <h2 id="geoPanelTitle">Result</h2>
+            <button onclick="geoEditMeasurements()">Change measurements</button>
+        </div>
+        <div class="result" id="geoStats"></div>
+        <label id="geoLblWrap" class="geo-check"><input type="checkbox" id="geoShowAll" onchange="geoRenderPanel()"> Show all side labels</label>
+        <div class="geo-stage">
+            <div id="geoSvgWrap"></div>
+            <div id="geo3d" style="display:none"></div>
+            <div class="geo-tip" id="geoTip"></div>
+        </div>
+        <p class="geo-hint" id="geoHint"></p>
+    </section>
 </div>
+
+    <div class="geo-modal" id="geoModal" role="dialog" aria-modal="true" aria-labelledby="geoDlgTitle">
+        <div class="geo-dialog glow-card">
+            <div class="geo-dlg-head">
+                <span class="geo-ico" id="geoDlgIcon"></span>
+                <div>
+                    <h2 id="geoDlgTitle">Shape</h2>
+                    <p>Enter the measurements</p>
+                </div>
+            </div>
+            <div class="geo-form">
+                <div>
+                    <label for="geoUnit">Unit</label>
+                    <select id="geoUnit">
+                        <option>cm</option><option>m</option><option>mm</option><option>in</option><option>ft</option><option>units</option>
+                    </select>
+                </div>
+                <span id="geoFields" style="display:contents"></span>
+            </div>
+            <div class="geo-err" id="geoDlgErr"></div>
+            <div class="geo-dlg-actions">
+                <button onclick="geoSubmit()">Show Result</button>
+                <button class="back-button" onclick="geoCloseDialog()">Cancel</button>
+            </div>
+        </div>
+    </div>
 
 <div id="page-trigonometry" class="page-view">
     <div class="page-heading glow-card">
@@ -1804,13 +1832,13 @@ function ptOf(el,e){
 const LAST={x:innerWidth/2,y:innerHeight/3,el:null,t:0};
 addEventListener('pointerdown',function(e){
   LAST.x=e.clientX;LAST.y=e.clientY;LAST.t=performance.now();
-  LAST.el=e.target.closest?e.target.closest('.category,nav a,.back-button,.geo-tile'):null;
+  LAST.el=e.target.closest?e.target.closest('.category,nav a,.back-button'):null;
 },true);
 function triggerPoint(){
   let el=LAST.el,x=LAST.x,y=LAST.y;
   if(performance.now()-LAST.t>1500){                 // opened with the keyboard
     const ae=document.activeElement;
-    el=ae&&ae.closest?ae.closest('.category,nav a,.back-button,.geo-tile'):null;
+    el=ae&&ae.closest?ae.closest('.category,nav a,.back-button'):null;
     if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
     else{x=innerWidth/2;y=innerHeight/3}
   }
@@ -1842,7 +1870,7 @@ window.showDashboard=function(){transit(function(){_showDashboard()})};
 // crack + shake only when a calculator key is touched
 document.addEventListener('pointerdown',function(e){
   if(REDUCE)return;
-  const b=e.target.closest?e.target.closest('.k,.geo-go'):null;
+  const b=e.target.closest?e.target.closest('.k'):null;
   if(!b)return;
   const r=b.getBoundingClientRect();
   crack(b,e.clientX-r.left,e.clientY-r.top,.55,'#ffffff',{hold:650,rays:6});
@@ -2454,6 +2482,547 @@ function initGraph(){
 </script>
 
 <script>
+// ========================================
+// GEOMETRY WORKSPACE (2D + 3D with hover measurements)
+// ========================================
+(function () {
+"use strict";
+var PI = Math.PI, sqrt = Math.sqrt;
+var mode = "2d";
+
+var SHAPES = {
+  "2d": {
+    square:        { name: "Square",                f: [["a", "Side", 5]] },
+    rectangle:     { name: "Rectangle",             f: [["l", "Length", 7], ["w", "Width", 4]] },
+    triangle:      { name: "Triangle (3 sides)",    f: [["a", "Side a", 5], ["b", "Side b", 6], ["c", "Side c", 7]] },
+    rtriangle:     { name: "Right triangle",        f: [["b", "Base", 6], ["h", "Height", 4]] },
+    circle:        { name: "Circle",                f: [["r", "Radius", 4]] },
+    parallelogram: { name: "Parallelogram",         f: [["b", "Base", 8], ["s", "Slant side", 5], ["h", "Height", 4]] },
+    trapezoid:     { name: "Trapezoid (isosceles)", f: [["a", "Top side", 4], ["b", "Bottom side", 8], ["h", "Height", 3]] },
+    rhombus:       { name: "Rhombus",               f: [["d1", "Diagonal 1", 8], ["d2", "Diagonal 2", 6]] },
+    polygon:       { name: "Regular polygon",       f: [["n", "Number of sides", 6], ["a", "Side length", 4]] }
+  },
+  "3d": {
+    cube:     { name: "Cube",                 f: [["a", "Edge", 4]] },
+    cuboid:   { name: "Cuboid",               f: [["l", "Length", 6], ["w", "Width", 4], ["h", "Height", 3]] },
+    cylinder: { name: "Cylinder",             f: [["r", "Radius", 3], ["h", "Height", 6]] },
+    cone:     { name: "Cone",                 f: [["r", "Radius", 3], ["h", "Height", 5]] },
+    sphere:   { name: "Sphere",               f: [["r", "Radius", 4]] },
+    pyramid:  { name: "Square pyramid",       f: [["a", "Base edge", 5], ["h", "Height", 6]] }
+  }
+};
+
+function $(id) { return document.getElementById(id); }
+function unit() { return $("geoUnit").value === "units" ? "" : $("geoUnit").value; }
+function fmt(n) { return String(Math.round(n * 100) / 100); }
+function len(n) { return fmt(n) + (unit() ? " " + unit() : ""); }
+function area(n) { return fmt(n) + (unit() ? " " + unit() + "²" : ""); }
+function vol(n) { return fmt(n) + (unit() ? " " + unit() + "³" : ""); }
+
+// ---------- UI wiring ----------
+var shape = "square";
+var ICONS = {
+  square:'<rect x="10" y="10" width="28" height="28"/>',
+  rectangle:'<rect x="5" y="14" width="38" height="20"/>',
+  triangle:'<polygon points="24,8 42,40 6,40"/>',
+  rtriangle:'<polygon points="8,8 8,40 40,40"/>',
+  circle:'<circle cx="24" cy="24" r="16"/>',
+  parallelogram:'<polygon points="14,12 42,12 34,38 6,38"/>',
+  trapezoid:'<polygon points="16,12 32,12 42,38 6,38"/>',
+  rhombus:'<polygon points="24,6 42,24 24,42 6,24"/>',
+  polygon:'<polygon points="24,6 40,15 40,33 24,42 8,33 8,15"/>',
+  cube:'<polygon points="24,6 40,15 40,33 24,42 8,33 8,15"/><path d="M24 24L8 15M24 24L40 15M24 24V42"/>',
+  cuboid:'<path d="M5 18h28v22H5zM5 18L15 8h28L33 18M43 8v22L33 40"/>',
+  cylinder:'<ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12v24a14 5 0 0 0 28 0V12"/>',
+  cone:'<path d="M24 6L8 36a16 6 0 0 0 32 0z"/>',
+  sphere:'<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="17" ry="6"/>',
+  pyramid:'<path d="M24 6L6 36l18 7 18-7zM24 6v37"/>'
+};
+function icon(k) {
+  return '<svg viewBox="0 0 48 48" width="100%" height="100%" fill="rgba(59,130,246,.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + ICONS[k] + '</svg>';
+}
+
+function buildGallery() {
+  ["2d", "3d"].forEach(function (m) {
+    var box = $("geoGallery" + m);
+    box.innerHTML = "";
+    Object.keys(SHAPES[m]).forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "geo-card"; b.setAttribute("aria-label", SHAPES[m][k].name);
+      b.innerHTML = '<span class="geo-ico">' + icon(k) + '</span><span>' + SHAPES[m][k].name + '</span>';
+      b.addEventListener("click", function () { openDialog(m, k); });
+      box.appendChild(b);
+    });
+  });
+}
+
+function openDialog(m, k) {
+  mode = m; shape = k;
+  var def = SHAPES[m][k];
+  $("geoDlgTitle").textContent = def.name;
+  $("geoDlgIcon").innerHTML = icon(k);
+  $("geoDlgErr").textContent = "";
+  var box = $("geoFields");
+  box.innerHTML = "";
+  def.f.forEach(function (fd) {
+    var d = document.createElement("div");
+    var l = document.createElement("label");
+    l.textContent = fd[1]; l.htmlFor = "geoIn_" + fd[0];
+    var i = document.createElement("input");
+    i.type = "number"; i.step = "any"; i.min = "0"; i.id = "geoIn_" + fd[0]; i.value = fd[2];
+    i.addEventListener("keydown", function (e) { if (e.key === "Enter") window.geoSubmit(); });
+    d.appendChild(l); d.appendChild(i); box.appendChild(d);
+  });
+  $("geoModal").classList.add("open");
+  var first = box.querySelector("input");
+  if (first) setTimeout(function () { first.focus(); first.select(); }, 50);
+}
+
+window.geoCloseDialog = function () { $("geoModal").classList.remove("open"); };
+window.geoEditMeasurements = function () {
+  openDialog(mode, shape);
+  // restore the values the user entered last time
+  var def = SHAPES[mode][shape];
+  if (lastValues) def.f.forEach(function (fd) { $("geoIn_" + fd[0]).value = lastValues[fd[0]]; });
+};
+window.geoBackToGeometry = function () {
+  document.querySelectorAll(".page-view").forEach(function (p) { p.classList.remove("active"); });
+  $("page-geometry").classList.add("active");
+  $("geoTip").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") window.geoCloseDialog(); });
+document.addEventListener("click", function (e) { if (e.target === $("geoModal")) window.geoCloseDialog(); });
+
+var lastValues = null;
+function readValues() {
+  var def = SHAPES[mode][shape], v = {};
+  for (var k = 0; k < def.f.length; k++) {
+    var key = def.f[k][0], x = parseFloat($("geoIn_" + key).value);
+    if (!isFinite(x) || x <= 0) return { error: "Please enter a positive number for “" + def.f[k][1] + "”." };
+    v[key] = x;
+  }
+  return v;
+}
+
+// ---------- 2D shape builders ----------
+// Each returns { pts, edges, circle, stats, dims }
+// edge: { p:[[x,y],[x,y]], label, value (text), aux:bool }
+function side(p, q, label, val) { return { p: [p, q], label: label, value: val, aux: false }; }
+function aux(p, q, label, val)  { return { p: [p, q], label: label, value: val, aux: true }; }
+
+function build2D(shape, v) {
+  var P, E, S, a, b, c, h, r, s, d;
+  switch (shape) {
+  case "square":
+    a = v.a; P = [[0,0],[a,0],[a,a],[0,a]];
+    E = [side(P[0],P[1],"Side",len(a)), side(P[1],P[2],"Side",len(a)), side(P[2],P[3],"Side",len(a)), side(P[3],P[0],"Side",len(a)),
+         aux(P[0],P[2],"Diagonal",len(a*sqrt(2)))];
+    S = [["Area", area(a*a)], ["Perimeter", len(4*a)], ["Diagonal", len(a*sqrt(2))]];
+    return { pts: P, edges: E, stats: S };
+  case "rectangle":
+    a = v.l; b = v.w; P = [[0,0],[a,0],[a,b],[0,b]];
+    E = [side(P[0],P[1],"Length",len(a)), side(P[1],P[2],"Width",len(b)), side(P[2],P[3],"Length",len(a)), side(P[3],P[0],"Width",len(b)),
+         aux(P[0],P[2],"Diagonal",len(sqrt(a*a+b*b)))];
+    S = [["Area", area(a*b)], ["Perimeter", len(2*(a+b))], ["Diagonal", len(sqrt(a*a+b*b))]];
+    return { pts: P, edges: E, stats: S };
+  case "triangle":
+    a = v.a; b = v.b; c = v.c;
+    if (a + b <= c || a + c <= b || b + c <= a) return { error: "These three sides cannot form a triangle (each side must be shorter than the sum of the other two)." };
+    var cx = (b*b + c*c - a*a) / (2*c), cy = sqrt(Math.max(0, b*b - cx*cx));
+    P = [[0,0],[c,0],[cx,cy]];
+    var sp = (a+b+c)/2, ar = sqrt(sp*(sp-a)*(sp-b)*(sp-c));
+    E = [side(P[0],P[1],"Side c",len(c)), side(P[1],P[2],"Side a",len(a)), side(P[2],P[0],"Side b",len(b)),
+         aux([cx,0],P[2],"Height (on side c)",len(cy))];
+    S = [["Area", area(ar)], ["Perimeter", len(a+b+c)], ["Height on side c", len(cy)]];
+    return { pts: P, edges: E, stats: S };
+  case "rtriangle":
+    b = v.b; h = v.h; var hy = sqrt(b*b + h*h);
+    P = [[0,0],[b,0],[0,h]];
+    E = [side(P[0],P[1],"Base",len(b)), side(P[1],P[2],"Hypotenuse",len(hy)), side(P[2],P[0],"Height",len(h))];
+    S = [["Area", area(b*h/2)], ["Perimeter", len(b+h+hy)], ["Hypotenuse", len(hy)]];
+    return { pts: P, edges: E, stats: S };
+  case "circle":
+    r = v.r;
+    return { pts: [[-r,-r],[r,r]], circle: { cx: 0, cy: 0, r: r, label: "Circumference", value: len(2*PI*r) },
+      edges: [aux([-r,0],[r,0],"Diameter",len(2*r)), aux([0,0],[r*Math.cos(PI/4), r*Math.sin(PI/4)],"Radius",len(r))],
+      noFill: false,
+      stats: [["Area", area(PI*r*r)], ["Circumference", len(2*PI*r)], ["Diameter", len(2*r)]] };
+  case "parallelogram":
+    b = v.b; s = v.s; h = v.h;
+    if (s < h) return { error: "The slant side must be at least as long as the height." };
+    var off = sqrt(s*s - h*h);
+    P = [[0,0],[b,0],[b+off,h],[off,h]];
+    E = [side(P[0],P[1],"Base",len(b)), side(P[1],P[2],"Slant side",len(s)), side(P[2],P[3],"Top side",len(b)), side(P[3],P[0],"Slant side",len(s)),
+         aux([off,h],[off,0],"Height",len(h))];
+    S = [["Area", area(b*h)], ["Perimeter", len(2*(b+s))], ["Height", len(h)]];
+    return { pts: P, edges: E, stats: S };
+  case "trapezoid":
+    a = v.a; b = v.b; h = v.h;
+    var df = (b - a) / 2, leg = sqrt(df*df + h*h);
+    P = [[0,0],[b,0],[b-df,h],[df,h]];
+    E = [side(P[0],P[1],"Bottom side",len(b)), side(P[1],P[2],"Leg",len(leg)), side(P[2],P[3],"Top side",len(a)), side(P[3],P[0],"Leg",len(leg)),
+         aux([df,h],[df,0],"Height",len(h))];
+    S = [["Area", area((a+b)/2*h)], ["Perimeter", len(a+b+2*leg)], ["Leg length", len(leg)]];
+    return { pts: P, edges: E, stats: S };
+  case "rhombus":
+    var d1 = v.d1, d2 = v.d2, sd = sqrt(d1*d1/4 + d2*d2/4);
+    P = [[0,-d2/2],[d1/2,0],[0,d2/2],[-d1/2,0]];
+    E = [side(P[0],P[1],"Side",len(sd)), side(P[1],P[2],"Side",len(sd)), side(P[2],P[3],"Side",len(sd)), side(P[3],P[0],"Side",len(sd)),
+         aux(P[3],P[1],"Diagonal 1",len(d1)), aux(P[0],P[2],"Diagonal 2",len(d2))];
+    S = [["Area", area(d1*d2/2)], ["Perimeter", len(4*sd)], ["Side", len(sd)]];
+    return { pts: P, edges: E, stats: S };
+  case "polygon":
+    var n = Math.round(v.n); a = v.a;
+    if (n < 3 || n > 20) return { error: "Number of sides must be between 3 and 20." };
+    var R = a / (2*sin(PI/n)), ap = a / (2*Math.tan(PI/n));
+    P = [];
+    for (var i = 0; i < n; i++) { var t = -PI/2 - PI/n + 2*PI*i/n; P.push([R*Math.cos(t), R*Math.sin(t)]); }
+    E = [];
+    for (i = 0; i < n; i++) E.push(side(P[i], P[(i+1)%n], "Side", len(a)));
+    E.push(aux([0,0],[0,-ap],"Apothem",len(ap)));
+    E.push(aux([0,0],P[1],"Circumradius",len(R)));
+    S = [["Sides", String(n)], ["Area", area(n*a*ap/2)], ["Perimeter", len(n*a)], ["Apothem", len(ap)], ["Circumradius", len(R)]];
+    return { pts: P, edges: E, stats: S };
+  }
+  function sin(x) { return Math.sin(x); }
+}
+
+// ---------- 2D renderer (SVG) ----------
+var SVGNS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  var e = document.createElementNS(SVGNS, name);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function render2D(m) {
+  var W = 600, H = 400, pad = 60;
+  var xs = [], ys = [];
+  m.pts.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); });
+  m.edges.forEach(function (e) { e.p.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
+  var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+  var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+  var sc = Math.min((W - 2*pad) / (maxx - minx || 1), (H - 2*pad) / (maxy - miny || 1));
+  var ox = (W - (maxx - minx) * sc) / 2, oy = (H - (maxy - miny) * sc) / 2;
+  function X(x) { return ox + (x - minx) * sc; }
+  function Y(y) { return H - oy - (y - miny) * sc; }
+
+  var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "2D shape drawing" });
+  var showAll = $("geoShowAll").checked;
+  var cxs = (X(minx) + X(maxx)) / 2, cys = (Y(miny) + Y(maxy)) / 2;
+  var tip = $("geoTip"), stage = tip.parentNode;
+
+  // filled body
+  if (m.circle) {
+    el("circle", { "class": "geo-fill", cx: X(m.circle.cx), cy: Y(m.circle.cy), r: m.circle.r * sc }, svg);
+  } else {
+    el("polygon", { "class": "geo-fill", points: m.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ") }, svg);
+  }
+
+  function attachTip(g, text) {
+    function move(ev) {
+      var r = stage.getBoundingClientRect();
+      tip.textContent = text;
+      tip.style.display = "block";
+      tip.style.left = (ev.clientX - r.left) + "px";
+      tip.style.top = (ev.clientY - r.top) + "px";
+    }
+    g.addEventListener("pointerenter", move);
+    g.addEventListener("pointermove", move);
+    g.addEventListener("pointerdown", move);
+    g.addEventListener("pointerleave", function () { tip.style.display = "none"; });
+  }
+
+  var labels = [];
+  // draw aux edges first so real sides stay on top
+  var ordered = m.edges.filter(function (e) { return e.aux; }).concat(m.edges.filter(function (e) { return !e.aux; }));
+  ordered.forEach(function (e) {
+    var g = el("g", { "class": "geo-edge" + (e.aux ? " aux" : "") }, svg);
+    var a = { x1: X(e.p[0][0]), y1: Y(e.p[0][1]), x2: X(e.p[1][0]), y2: Y(e.p[1][1]) };
+    el("line", Object.assign({ "class": "vis" }, a), g);
+    el("line", Object.assign({ "class": "hit" }, a), g);
+    attachTip(g, e.label + " = " + e.value);
+    // label position: midpoint pushed to the side facing away from the centre
+    var mx = (a.x1 + a.x2) / 2, my = (a.y1 + a.y2) / 2;
+    var dx = a.x2 - a.x1, dy = a.y2 - a.y1, L = Math.sqrt(dx*dx + dy*dy) || 1;
+    var nx = -dy / L, ny = dx / L;
+    if (nx * (mx - cxs) + ny * (my - cys) < 0) { nx = -nx; ny = -ny; }
+    labels.push({ x: mx + nx * 14, y: my + ny * 14 + 5, t: e.value });
+  });
+  if (m.circle) {
+    var g = el("g", { "class": "geo-edge" }, svg);
+    var cA = { cx: X(m.circle.cx), cy: Y(m.circle.cy), r: m.circle.r * sc };
+    el("circle", Object.assign({ "class": "vis" }, cA), g);
+    el("circle", Object.assign({ "class": "hit" }, cA), g);
+    attachTip(g, m.circle.label + " = " + m.circle.value);
+    labels.push({ x: cA.cx, y: cA.cy - cA.r - 10, t: m.circle.value });
+  }
+  if (!m.circle) m.pts.forEach(function (p) { el("circle", { "class": "geo-dot", cx: X(p[0]), cy: Y(p[1]), r: 3.5 }, svg); });
+  if (showAll) labels.forEach(function (l) {
+    var t = el("text", { "class": "geo-lbl", x: l.x, y: l.y }, svg);
+    t.textContent = l.t;
+  });
+
+  var wrap = $("geoSvgWrap");
+  wrap.innerHTML = "";
+  wrap.appendChild(svg);
+}
+
+// ---------- 3D builders (own SVG renderer: drag to rotate, same glow/tooltip as 2D) ----------
+function L3(p, q, label, isAux) { return { pts: [p, q], label: label, aux: !!isAux }; }
+function C3(pts, label, isAux)  { return { pts: pts, label: label, aux: !!isAux }; }
+function circlePts(cx, cy, cz, r, plane) {
+  var pts = [], N = 72;
+  for (var i = 0; i <= N; i++) {
+    var t = 2*PI*i/N, c = r*Math.cos(t), s = r*Math.sin(t);
+    if (plane === "xy") pts.push([cx + c, cy + s, cz]);
+    else if (plane === "xz") pts.push([cx + c, cy, cz + s]);
+    else pts.push([cx, cy + c, cz + s]);
+  }
+  return pts;
+}
+function ringPts(r, z, N) {            // closed ring without the duplicate end point
+  var pts = [];
+  for (var i = 0; i < N; i++) { var t = 2*PI*i/N; pts.push([r*Math.cos(t), r*Math.sin(t), z]); }
+  return pts;
+}
+
+function build3D(shape, v) {
+  var E = [], F = [], S, a, h, r, i, j, N = 36;
+  if (shape === "cube" || shape === "cuboid") {
+    var cb = shape === "cube";
+    var l = cb ? v.a : v.l, w = cb ? v.a : v.w; h = cb ? v.a : v.h;
+    var nl = cb ? "Edge" : "Length", nw = cb ? "Edge" : "Width", nh = cb ? "Edge" : "Height";
+    var Vt = [[0,0,0],[l,0,0],[l,w,0],[0,w,0],[0,0,h],[l,0,h],[l,w,h],[0,w,h]];
+    [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach(function (f) {
+      F.push(f.map(function (n) { return Vt[n]; }));
+    });
+    [[0,1,nl,l],[3,2,nl,l],[4,5,nl,l],[7,6,nl,l],[0,3,nw,w],[1,2,nw,w],[4,7,nw,w],[5,6,nw,w],
+     [0,4,nh,h],[1,5,nh,h],[2,6,nh,h],[3,7,nh,h]].forEach(function (e) {
+      E.push(L3(Vt[e[0]], Vt[e[1]], e[2] + " = " + len(e[3]), false));
+    });
+    var fd1 = sqrt(l*l + w*w), fd2 = sqrt(l*l + h*h), fd3 = sqrt(w*w + h*h), dg = sqrt(l*l + w*w + h*h);
+    var fn = cb ? "Face diagonal" : "Diagonal";
+    E.push(L3(Vt[0], Vt[2], fn + (cb ? "" : " (base)") + " = " + len(fd1), true));
+    E.push(L3(Vt[0], Vt[5], fn + (cb ? "" : " (front)") + " = " + len(fd2), true));
+    E.push(L3(Vt[1], Vt[6], fn + (cb ? "" : " (side)") + " = " + len(fd3), true));
+    E.push(L3(Vt[0], Vt[6], "Space diagonal = " + len(dg), true));
+    S = [["Volume", vol(l*w*h)], ["Surface area", area(2*(l*w + l*h + w*h))], ["Space diagonal", len(dg)]];
+    S.push(cb ? ["Face diagonal", len(fd1)] : ["Base diagonal", len(fd1)]);
+  } else if (shape === "cylinder") {
+    r = v.r; h = v.h;
+    var b0 = ringPts(r, 0, N), b1 = ringPts(r, h, N);
+    for (i = 0; i < N; i++) { j = (i + 1) % N; F.push([b0[i], b0[j], b1[j], b1[i]]); }
+    F.push(b0, b1);
+    E.push(C3(circlePts(0,0,0,r,"xy"), "Base circumference = " + len(2*PI*r), false));
+    E.push(C3(circlePts(0,0,h,r,"xy"), "Top circumference = " + len(2*PI*r), false));
+    E.push(L3([r,0,0],[r,0,h], "Height = " + len(h), false));
+    E.push(L3([-r,0,0],[-r,0,h], "Height = " + len(h), false));
+    E.push(L3([0,0,0],[0,0,h], "Axis height = " + len(h), true));
+    E.push(L3([-r,0,h],[r,0,h], "Diameter = " + len(2*r), true));
+    E.push(L3([0,0,h],[0,r,h], "Radius = " + len(r), true));
+    S = [["Volume", vol(PI*r*r*h)], ["Curved surface area", area(2*PI*r*h)], ["Total surface area", area(2*PI*r*(r+h))],
+         ["Radius", len(r)], ["Diameter", len(2*r)], ["Base circumference", len(2*PI*r)]];
+  } else if (shape === "cone") {
+    r = v.r; h = v.h; var sl = sqrt(r*r + h*h), ap = [0,0,h], bc = ringPts(r, 0, N);
+    for (i = 0; i < N; i++) F.push([bc[i], bc[(i+1)%N], ap]);
+    F.push(bc);
+    E.push(C3(circlePts(0,0,0,r,"xy"), "Base circumference = " + len(2*PI*r), false));
+    E.push(L3([0,r,0], ap, "Slant height = " + len(sl), false));
+    E.push(L3([0,-r,0], ap, "Slant height = " + len(sl), false));
+    E.push(L3([0,0,0], ap, "Height = " + len(h), true));
+    E.push(L3([-r,0,0],[r,0,0], "Diameter = " + len(2*r), true));
+    E.push(L3([0,0,0],[r*Math.cos(PI/4), r*Math.sin(PI/4), 0], "Radius = " + len(r), true));
+    S = [["Volume", vol(PI*r*r*h/3)], ["Curved surface area", area(PI*r*sl)], ["Total surface area", area(PI*r*(r+sl))],
+         ["Slant height", len(sl)], ["Radius", len(r)], ["Diameter", len(2*r)]];
+  } else if (shape === "sphere") {
+    r = v.r;
+    var U = 24, Vn = 12;
+    function sp(u, vv) { return [r*Math.sin(vv)*Math.cos(u), r*Math.sin(vv)*Math.sin(u), r*Math.cos(vv)]; }
+    for (j = 0; j < Vn; j++) for (i = 0; i < U; i++) {
+      var u0 = 2*PI*i/U, u1 = 2*PI*(i+1)/U, v0 = PI*j/Vn, v1 = PI*(j+1)/Vn;
+      F.push([sp(u0,v0), sp(u1,v0), sp(u1,v1), sp(u0,v1)]);
+    }
+    E.push(C3(circlePts(0,0,0,r,"xy"), "Great circle circumference = " + len(2*PI*r), false));
+    E.push(C3(circlePts(0,0,0,r,"xz"), "Great circle circumference = " + len(2*PI*r), false));
+    E.push(C3(circlePts(0,0,0,r,"yz"), "Great circle circumference = " + len(2*PI*r), false));
+    E.push(L3([0,0,-r],[0,0,r], "Diameter = " + len(2*r), true));
+    E.push(L3([0,0,0],[r,0,0], "Radius = " + len(r), true));
+    S = [["Volume", vol(4/3*PI*r*r*r)], ["Surface area", area(4*PI*r*r)], ["Radius", len(r)], ["Diameter", len(2*r)],
+         ["Great circle circumference", len(2*PI*r)]];
+  } else if (shape === "pyramid") {
+    a = v.a; h = v.h;
+    var q = a/2, le = sqrt(a*a/2 + h*h), sh = sqrt(q*q + h*h);
+    var Pv = [[-q,-q,0],[q,-q,0],[q,q,0],[-q,q,0],[0,0,h]];
+    F.push([Pv[0],Pv[1],Pv[2],Pv[3]], [Pv[0],Pv[1],Pv[4]], [Pv[1],Pv[2],Pv[4]], [Pv[2],Pv[3],Pv[4]], [Pv[3],Pv[0],Pv[4]]);
+    [[0,1],[1,2],[2,3],[3,0]].forEach(function (e) { E.push(L3(Pv[e[0]], Pv[e[1]], "Base edge = " + len(a), false)); });
+    [0,1,2,3].forEach(function (n) { E.push(L3(Pv[n], Pv[4], "Lateral edge = " + len(le), false)); });
+    E.push(L3([0,0,0],[0,0,h], "Height = " + len(h), true));
+    E.push(L3([0,-q,0],[0,0,h], "Slant height = " + len(sh), true));
+    E.push(L3(Pv[0], Pv[2], "Base diagonal = " + len(a*sqrt(2)), true));
+    S = [["Volume", vol(a*a*h/3)], ["Lateral area", area(2*a*sh)], ["Total surface area", area(a*a + 2*a*sh)],
+         ["Slant height", len(sh)], ["Lateral edge", len(le)], ["Base diagonal", len(a*sqrt(2))]];
+  }
+  return { edges: E, faces: F, stats: S };
+}
+
+var view3 = { yaw: -0.6, pitch: 0.45, zoom: 1 };
+var cur3 = null, dragging = false;
+
+function render3D(m) {
+  cur3 = m;
+  var wrap = $("geoSvgWrap");
+  wrap.classList.add("is3d");
+  if (!wrap.dataset.bound) { wrap.dataset.bound = "1"; bindDrag(wrap); }
+  draw3D();
+}
+
+function draw3D() {
+  var m = cur3; if (!m) return;
+  var W = 600, H = 420;
+  // centre and size of the solid
+  var mn = [1e9,1e9,1e9], mx = [-1e9,-1e9,-1e9];
+  m.faces.forEach(function (f) { f.forEach(function (p) { for (var k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k]); mx[k] = Math.max(mx[k], p[k]); } }); });
+  var c = [(mn[0]+mx[0])/2, (mn[1]+mx[1])/2, (mn[2]+mx[2])/2];
+  var R = Math.max(sqrt(Math.pow(mx[0]-mn[0],2) + Math.pow(mx[1]-mn[1],2) + Math.pow(mx[2]-mn[2],2)) / 2, 1e-9);
+  var sc = view3.zoom * Math.min(W, H) * 0.5 / R;
+  var cy = Math.cos(view3.yaw), sy = Math.sin(view3.yaw), cp = Math.cos(view3.pitch), sp = Math.sin(view3.pitch);
+
+  function rot(p) {                      // -> [screen x, depth, screen up]
+    var x = p[0]-c[0], y = p[1]-c[1], z = p[2]-c[2];
+    var x1 = x*cy - y*sy, y1 = x*sy + y*cy;
+    return [x1, y1*cp - z*sp, y1*sp + z*cp];
+  }
+  function P(r3) { return (W/2 + r3[0]*sc).toFixed(1) + "," + (H/2 - r3[2]*sc).toFixed(1); }
+
+  var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "3D model" });
+
+  // faces, far to near, shaded by how much they face the viewer
+  var faces = m.faces.map(function (f) {
+    var rp = f.map(rot), d = 0;
+    rp.forEach(function (p) { d += p[1]; });
+    var a = [rp[1][0]-rp[0][0], rp[1][1]-rp[0][1], rp[1][2]-rp[0][2]];
+    var b = [rp[2][0]-rp[0][0], rp[2][1]-rp[0][1], rp[2][2]-rp[0][2]];
+    var n = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    var nl = Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]) || 1;
+    return { rp: rp, depth: d / rp.length, light: Math.abs(n[1] / nl) * 0.6 + Math.abs(n[2] / nl) * 0.4 };
+  });
+  faces.sort(function (p, q) { return q.depth - p.depth; });
+  var gf = el("g", {}, svg);
+  faces.forEach(function (f) {
+    el("polygon", { points: f.rp.map(P).join(" "), fill: "rgba(59,130,246," + (0.07 + 0.2 * f.light).toFixed(3) + ")",
+      stroke: "rgba(147,197,253,0.10)", "stroke-width": 0.6 }, gf);
+  });
+
+  // edges: extra measurements first so the real edges stay on top
+  var tip = $("geoTip"), stage = tip.parentNode;
+  function attachTip(g, text) {
+    function move(ev) {
+      if (dragging) return;
+      var r = stage.getBoundingClientRect();
+      tip.textContent = text; tip.style.display = "block";
+      tip.style.left = (ev.clientX - r.left) + "px"; tip.style.top = (ev.clientY - r.top) + "px";
+    }
+    g.addEventListener("pointerenter", move);
+    g.addEventListener("pointermove", move);
+    g.addEventListener("pointerdown", move);
+    g.addEventListener("pointerleave", function () { tip.style.display = "none"; });
+  }
+  var ordered = m.edges.filter(function (e) { return e.aux; }).concat(m.edges.filter(function (e) { return !e.aux; }));
+  ordered.forEach(function (e) {
+    var g = el("g", { "class": "geo-edge" + (e.aux ? " aux" : "") }, svg);
+    var pts = e.pts.map(function (p) { return P(rot(p)); }).join(" ");
+    el("polyline", { "class": "vis", points: pts }, g);
+    el("polyline", { "class": "hit", points: pts }, g);
+    attachTip(g, e.label);
+  });
+
+  var wrap = $("geoSvgWrap");
+  wrap.innerHTML = "";
+  wrap.appendChild(svg);
+}
+
+function bindDrag(wrap) {
+  var sx = 0, sy = 0, down = false, moved = false;
+  wrap.addEventListener("pointerdown", function (e) {
+    if (mode !== "3d") return;
+    down = true; moved = false; sx = e.clientX; sy = e.clientY;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!down || mode !== "3d") return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    moved = true; dragging = true; $("geoTip").style.display = "none";
+    view3.yaw += dx * 0.01;
+    view3.pitch = Math.max(-1.45, Math.min(1.45, view3.pitch + dy * 0.01));
+    sx = e.clientX; sy = e.clientY;
+    draw3D();
+  });
+  function up() { down = false; setTimeout(function () { dragging = false; }, 50); }
+  window.addEventListener("pointerup", up);
+  window.addEventListener("pointercancel", up);
+  wrap.addEventListener("wheel", function (e) {
+    if (mode !== "3d") return;
+    e.preventDefault();
+    view3.zoom = Math.max(0.4, Math.min(3, view3.zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
+    draw3D();
+  }, { passive: false });
+  wrap.addEventListener("dblclick", function () { if (mode === "3d") { view3.yaw = -0.6; view3.pitch = 0.45; view3.zoom = 1; draw3D(); } });
+}
+
+// ---------- result panel ----------
+function showResult() {
+  var is2d = mode === "2d";
+  var v = readValues();
+  var m = v.error ? { error: v.error } : (is2d ? build2D(shape, v) : build3D(shape, v));
+  return { v: v, m: m, is2d: is2d };
+}
+
+window.geoSubmit = function () {
+  var r = showResult();
+  if (r.m.error) { $("geoDlgErr").textContent = r.m.error; return; }
+  lastValues = r.v;
+  view3 = { yaw: -0.6, pitch: 0.45, zoom: 1 };
+  window.geoCloseDialog();
+  // open the result as its own page
+  document.querySelectorAll(".page-view").forEach(function (p) { p.classList.remove("active"); });
+  $("page-geometry-result").classList.add("active");
+  window.scrollTo({ top: 0 });
+  window.geoRenderPanel();
+};
+
+window.geoRenderPanel = function () {
+  if (!lastValues) return;
+  var is2d = mode === "2d";
+  var m = is2d ? build2D(shape, lastValues) : build3D(shape, lastValues);
+  if (!m || m.error) return;
+
+  $("geoPanelTitle").textContent = SHAPES[mode][shape].name + " — Result";
+  $("geoResultHeading").textContent = SHAPES[mode][shape].name + " Result";
+  $("geoSvgWrap").style.display = "block";
+  $("geoSvgWrap").classList.toggle("is3d", !is2d);
+  $("geo3d").style.display = "none";
+  $("geoLblWrap").style.display = is2d ? "inline-flex" : "none";
+  $("geoTip").style.display = "none";
+  $("geoHint").textContent = is2d
+    ? "Hover over (or touch) any side of the shape to see its measurement. Dashed yellow lines are extra measurements such as height or diagonals."
+    : "Drag to rotate, scroll to zoom, double-click to reset. Hover over (or touch) any edge, curve or dashed yellow line (radius, diameter, diagonal, height) and it glows with its measurement.";
+
+  var html = "<div class='geo-grid'>";
+  m.stats.forEach(function (s) { html += "<div class='geo-stat'><small>" + s[0] + "</small><b>" + s[1] + "</b></div>"; });
+  $("geoStats").innerHTML = html + "</div>";
+
+  if (is2d) { $("geoSvgWrap").classList.remove("is3d"); render2D(m); }
+  else render3D(m);
+};
+
+buildGallery();
+})();
+</script>
+
+<script>
 // Show a clear warning if a library failed to load from every source
 window.addEventListener("load", function () {
     var missing = [];
@@ -2467,122 +3036,5 @@ window.addEventListener("load", function () {
 });
 </script>
 
-
-<script>
-/* ---------- Geometry shape calculator ---------- */
-(function(){
-const P=Math.PI,sq=Math.sqrt,$=id=>document.getElementById(id);
-const R=(l,v,f,p,m)=>({l,v,f,p,m});
-const heron=(a,b,c)=>{if(a+b<=c||a+c<=b||b+c<=a)throw'These three sides cannot form a triangle: each side must be shorter than the sum of the other two.';const s=(a+b+c)/2;return sq(s*(s-a)*(s-b)*(s-c))};
-const ic={
-square:'<rect x="10" y="10" width="28" height="28"/>',
-rectangle:'<rect x="5" y="14" width="38" height="20"/>',
-triangle:'<path d="M24 8L42 40H6Z"/>',
-circle:'<circle cx="24" cy="24" r="16"/>',
-semicircle:'<path d="M7 31a17 17 0 0 1 34 0Z"/>',
-ellipse:'<ellipse cx="24" cy="24" rx="19" ry="11"/>',
-parallelogram:'<path d="M14 14H44L34 36H4Z"/>',
-trapezoid:'<path d="M14 14H34L44 36H4Z"/>',
-rhombus:'<path d="M24 6L42 24L24 42L6 24Z"/>',
-polygon:'<path d="M24 6L40 15V33L24 42L8 33V15Z"/>',
-sector:'<path d="M10 40V10A30 30 0 0 1 40 40Z"/>',
-ring:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/>',
-cube:'<path d="M10 17L24 10L38 17V33L24 40L10 33ZM10 17L24 24L38 17M24 24V40"/>',
-cuboid:'<path d="M5 20L17 14H43L31 20ZM5 20V37H31V20M31 37L43 31V14"/>',
-sphere:'<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="17" ry="5"/>',
-hemisphere:'<path d="M7 27a17 17 0 0 1 34 0Z"/><ellipse cx="24" cy="27" rx="17" ry="5"/>',
-cylinder:'<ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12V36a14 5 0 0 0 28 0V12"/>',
-cone:'<path d="M24 6L38 36a14 5 0 0 1-28 0Z"/>',
-pyramid:'<path d="M24 6L6 33L24 42L42 33ZM24 6V42"/>',
-prism:'<path d="M5 37L15 15L25 37ZM15 15L38 11L46 33L25 37"/>',
-frustum:'<ellipse cx="24" cy="10" rx="9" ry="3"/><path d="M15 10L7 36a17 5 0 0 0 34 0L33 10"/>',
-torus:'<ellipse cx="24" cy="24" rx="19" ry="12"/><ellipse cx="24" cy="24" rx="7" ry="4"/>'
-};
-const pos=(c,m)=>{if(!c)throw m};
-const S=[
-/* ---- 2D ---- */
-{k:'square',n:'Square',d:2,f:['a:Side'],c:v=>[R('Area',v.a**2,'A = a²',2,1),R('Perimeter',4*v.a,'P = 4a',1,1)]},
-{k:'rectangle',n:'Rectangle',d:2,f:['l:Length','w:Width'],c:v=>[R('Area',v.l*v.w,'A = l × w',2,1),R('Perimeter',2*(v.l+v.w),'P = 2(l + w)',1,1),R('Diagonal',sq(v.l**2+v.w**2),'d = √(l² + w²)',1)]},
-{k:'triangle',n:'Triangle',d:2,f:['a:Side a','b:Side b','c:Side c'],c:v=>{const A=heron(v.a,v.b,v.c),s=(v.a+v.b+v.c)/2;return[R('Semi-perimeter',s,'s = (a + b + c) / 2',1),R('Area',A,"A = √(s(s−a)(s−b)(s−c))  (Heron's formula)",2,1),R('Perimeter',v.a+v.b+v.c,'P = a + b + c',1,1)]}},
-{k:'circle',n:'Circle',d:2,f:['r:Radius'],c:v=>[R('Area',P*v.r**2,'A = πr²',2,1),R('Circumference',2*P*v.r,'C = 2πr',1,1),R('Diameter',2*v.r,'d = 2r',1)]},
-{k:'semicircle',n:'Semicircle',d:2,f:['r:Radius'],c:v=>[R('Area',P*v.r**2/2,'A = πr² / 2',2,1),R('Perimeter',P*v.r+2*v.r,'P = πr + 2r',1,1)]},
-{k:'ellipse',n:'Ellipse',d:2,f:['a:Semi-major axis a','b:Semi-minor axis b'],c:v=>[R('Area',P*v.a*v.b,'A = πab',2,1),R('Perimeter (approx.)',P*(3*(v.a+v.b)-sq((3*v.a+v.b)*(v.a+3*v.b))),"P ≈ π[3(a+b) − √((3a+b)(a+3b))]  (Ramanujan)",1,1)]},
-{k:'parallelogram',n:'Parallelogram',d:2,f:['b:Base','s:Slanted side','h:Height'],c:v=>{pos(v.h<=v.s,'The height cannot be longer than the slanted side.');return[R('Area',v.b*v.h,'A = b × h',2,1),R('Perimeter',2*(v.b+v.s),'P = 2(b + s)',1,1)]}},
-{k:'trapezoid',n:'Trapezoid',d:2,f:['a:Parallel side a','b:Parallel side b','h:Height','c:Leg c','e:Leg d'],c:v=>[R('Area',(v.a+v.b)/2*v.h,'A = ½(a + b) × h',2,1),R('Perimeter',v.a+v.b+v.c+v.e,'P = a + b + c + d',1,1)]},
-{k:'rhombus',n:'Rhombus',d:2,f:['p:Diagonal 1','q:Diagonal 2'],c:v=>{const s=sq(v.p**2+v.q**2)/2;return[R('Side',s,'s = ½√(p² + q²)',1),R('Area',v.p*v.q/2,'A = (p × q) / 2',2,1),R('Perimeter',4*s,'P = 4s',1,1)]}},
-{k:'polygon',n:'Regular polygon',d:2,f:['n:Number of sides','a:Side length'],c:v=>{pos(Number.isInteger(v.n)&&v.n>=3,'The number of sides must be a whole number, 3 or more.');return[R('Apothem',v.a/(2*Math.tan(P/v.n)),'r = a / (2 tan(π/n))',1),R('Area',v.n*v.a**2/(4*Math.tan(P/v.n)),'A = n·a² / (4 tan(π/n))',2,1),R('Perimeter',v.n*v.a,'P = n × a',1,1)]}},
-{k:'sector',n:'Sector',d:2,f:['r:Radius','t:Angle (degrees)'],c:v=>{pos(v.t<=360,'The angle cannot be more than 360°.');const L=v.t/360*2*P*v.r;return[R('Arc length',L,'L = (θ/360) × 2πr',1),R('Area',v.t/360*P*v.r**2,'A = (θ/360) × πr²',2,1),R('Perimeter',2*v.r+L,'P = 2r + L',1,1)]}},
-{k:'ring',n:'Ring (annulus)',d:2,f:['o:Outer radius R','i:Inner radius r'],c:v=>{pos(v.o>v.i,'The outer radius must be larger than the inner radius.');return[R('Area',P*(v.o**2-v.i**2),'A = π(R² − r²)',2,1),R('Perimeter',2*P*(v.o+v.i),'P = 2π(R + r)',1,1)]}},
-/* ---- 3D ---- */
-{k:'cube',n:'Cube',d:3,f:['a:Edge'],c:v=>[R('Surface area',6*v.a**2,'SA = 6a²',2,1),R('Volume',v.a**3,'V = a³',3,1),R('Face diagonal',v.a*sq(2),'d = a√2',1),R('Space diagonal',v.a*sq(3),'D = a√3',1)]},
-{k:'cuboid',n:'Cuboid',d:3,f:['l:Length','w:Width','h:Height'],c:v=>[R('Surface area',2*(v.l*v.w+v.l*v.h+v.w*v.h),'SA = 2(lw + lh + wh)',2,1),R('Volume',v.l*v.w*v.h,'V = l × w × h',3,1),R('Space diagonal',sq(v.l**2+v.w**2+v.h**2),'D = √(l² + w² + h²)',1)]},
-{k:'sphere',n:'Sphere',d:3,f:['r:Radius'],c:v=>[R('Surface area',4*P*v.r**2,'SA = 4πr²',2,1),R('Volume',4/3*P*v.r**3,'V = ⁴⁄₃πr³',3,1)]},
-{k:'hemisphere',n:'Hemisphere',d:3,f:['r:Radius'],c:v=>[R('Curved surface',2*P*v.r**2,'CSA = 2πr²',2),R('Base area',P*v.r**2,'πr²',2),R('Total surface area',3*P*v.r**2,'SA = 3πr²',2,1),R('Volume',2/3*P*v.r**3,'V = ⅔πr³',3,1)]},
-{k:'cylinder',n:'Cylinder',d:3,f:['r:Radius','h:Height'],c:v=>[R('Lateral area',2*P*v.r*v.h,'LA = 2πrh',2),R('Base area',P*v.r**2,'πr²',2),R('Total surface area',2*P*v.r*(v.r+v.h),'SA = 2πr(r + h)',2,1),R('Volume',P*v.r**2*v.h,'V = πr²h',3,1)]},
-{k:'cone',n:'Cone',d:3,f:['r:Base radius','h:Height'],c:v=>{const l=sq(v.r**2+v.h**2);return[R('Slant height',l,'l = √(r² + h²)',1),R('Lateral area',P*v.r*l,'LA = πrl',2),R('Total surface area',P*v.r*(v.r+l),'SA = πr(r + l)',2,1),R('Volume',P*v.r**2*v.h/3,'V = ⅓πr²h',3,1)]}},
-{k:'pyramid',n:'Square pyramid',d:3,f:['a:Base side','h:Height'],c:v=>{const l=sq(v.h**2+(v.a/2)**2);return[R('Slant height',l,'l = √(h² + (a/2)²)',1),R('Base area',v.a**2,'a²',2),R('Total surface area',v.a**2+2*v.a*l,'SA = a² + 2al',2,1),R('Volume',v.a**2*v.h/3,'V = ⅓a²h',3,1)]}},
-{k:'prism',n:'Triangular prism',d:3,f:['a:Triangle side a','b:Triangle side b','c:Triangle side c','L:Prism length'],c:v=>{const B=heron(v.a,v.b,v.c),p=v.a+v.b+v.c;return[R('Base area',B,"B = Heron's formula",2),R('Base perimeter',p,'p = a + b + c',1),R('Total surface area',2*B+p*v.L,'SA = 2B + p × L',2,1),R('Volume',B*v.L,'V = B × L',3,1)]}},
-{k:'frustum',n:'Frustum of a cone',d:3,f:['o:Bottom radius R','i:Top radius r','h:Height'],c:v=>{const l=sq(v.h**2+(v.o-v.i)**2);return[R('Slant height',l,'l = √(h² + (R − r)²)',1),R('Total surface area',P*(v.o**2+v.i**2+(v.o+v.i)*l),'SA = π(R² + r² + (R + r)l)',2,1),R('Volume',P*v.h/3*(v.o**2+v.o*v.i+v.i**2),'V = πh/3 × (R² + Rr + r²)',3,1)]}},
-{k:'torus',n:'Torus',d:3,f:['o:Ring radius R','i:Tube radius r'],c:v=>{pos(v.o>=v.i,'The ring radius R must be at least the tube radius r.');return[R('Surface area',4*P*P*v.o*v.i,'SA = 4π²Rr',2,1),R('Volume',2*P*P*v.o*v.i**2,'V = 2π²Rr²',3,1)]}}
-];
-const unitless={n:1,t:1};
-let cur=null,filt=0;
-function drawGrid(){
-  $('geoGrid').innerHTML=S.filter(s=>!filt||s.d===filt).map(s=>'<button type="button" class="geo-tile'+(s.d===3?' solid':'')+(cur===s?' sel':'')+'" data-k="'+s.k+'"><svg viewBox="0 0 48 48" aria-hidden="true">'+ic[s.k]+'</svg>'+s.n+'<small>'+(s.d===3?'3D solid':'2D shape')+'</small></button>').join('');
-}
-function pick(k){
-  cur=S.find(s=>s.k===k);drawGrid();
-$('geoIcon').innerHTML=ic[k];$('geoIcon').style.stroke=cur.d===3?'#a78bfa':'';
-  $('geoName').textContent=cur.n;
-  $('geoKind').textContent=cur.d===3?'Gives surface area and volume':'Gives area and perimeter';
-  $('geoFields').innerHTML=cur.f.map(f=>{const[i,l]=f.split(':');return'<label>'+l+'<input type="number" inputmode="decimal" min="0" step="any" data-f="'+i+'" placeholder="'+(unitless[i]?(i==='t'?'e.g. 90':'e.g. 6'):'Enter in '+$('geoUnit').value)+'"></label>'}).join('');
-  $('geoErr').hidden=true;
-  const first=$('geoFields').querySelector('input');if(first&&!matchMedia('(hover:none)').matches)first.focus();
-}
-const fmt=x=>x.toLocaleString(undefined,{maximumFractionDigits:4});
-function fail(m){const e=$('geoErr');e.textContent=m;e.hidden=false;return null}
-function solve(){
-  if(!cur)return null;
-  $('geoErr').hidden=true;
-  const u=$('geoUnit').value,v={};
-  for(const i of $('geoFields').querySelectorAll('input')){
-    if(i.value==='')return fail('Enter every measurement, then press Calculate.');
-    v[i.dataset.f]=parseFloat(i.value);
-  }
-  if(Object.values(v).some(x=>!(x>0)))return fail('Use numbers greater than zero for every measurement.');
-  try{return{rows:cur.c(v),u,v}}catch(e){return fail(String(e))}
-}
-function render(r){
-  const un=p=>r.u+(p===2?'²':p===3?'³':'');
-  $('geoPT').textContent=cur.n+' results';
-  $('geoPIcon').innerHTML=ic[cur.k];$('geoPIcon').style.stroke=cur.d===3?'#a78bfa':'';
-  $('geoPIn').innerHTML='<b style="color:#fff">'+cur.n+'</b><br>'+cur.f.map(f=>{const[i,l]=f.split(':');return l+' = '+fmt(r.v[i])+(unitless[i]?(i==='t'?'°':''):' '+r.u)}).join(' · ');
-  $('geoOut').innerHTML=r.rows.filter(x=>x.m).map(x=>'<div class="geo-res"><span>'+x.l+'</span><b>'+fmt(x.v)+'<i>'+un(x.p)+'</i></b><em>'+x.f.split('  ')[0]+'</em></div>').join('');
-  $('geoWork').innerHTML='<b style="color:#fff">Working</b>'+r.rows.map(x=>'<div>'+x.l+': <code>'+x.f+'</code> = <b style="color:#fff">'+fmt(x.v)+' '+un(x.p)+'</b></div>').join('');
-}
-function showView(id){
-  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
-  $(id).classList.add('active');
-}
-let busy=false;
-function go(e){
-  if(busy)return;
-  const r=solve();if(!r)return;
-  busy=true;
-  // only the key crack (added globally on touch) - then the results page opens, no page transition
-  setTimeout(()=>{render(r);showView('page-geometry-result');window.scrollTo(0,0);busy=false},REDUCE?0:380);
-}
-$('geoGrid').addEventListener('click',e=>{const t=e.target.closest('.geo-tile');if(t)transit(()=>{pick(t.dataset.k);showView('page-geometry-shape')})});
-$('geoTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=+b.dataset.g;[...$('geoTabs').children].forEach(x=>x.classList.toggle('on',x===b));drawGrid()});
-$('geoFields').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(e)}});
-$('geoGo').addEventListener('click',go);
-$('geoBack').addEventListener('click',()=>{showView('page-geometry-shape');window.scrollTo(0,0)});
-$('geoShapeBack').addEventListener('click',()=>transit(()=>showView('page-geometry')));
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('page-geometry-result').classList.contains('active'))$('geoBack').click();else if($('page-geometry-shape').classList.contains('active'))$('geoShapeBack').click()});
-$('geoUnit').addEventListener('change',()=>{$('geoFields').querySelectorAll('input').forEach(i=>{if(!unitless[i.dataset.f])i.placeholder='Enter in '+$('geoUnit').value})});
-$('geoReset').addEventListener('click',()=>{$('geoFields').querySelectorAll('input').forEach(i=>i.value='');$('geoErr').hidden=true;const f=$('geoFields').querySelector('input');if(f)f.focus()});
-drawGrid();
-})();
-</script>
 </body>
 </html>
